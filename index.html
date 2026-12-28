@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小寶貝・疫苗與兒童健檢 7+2 提醒手冊</title>
+  <meta name="theme-color" content="#FFFBF7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="寶寶疫苗" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #FFFBF7;
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(255, 214, 224, 0.55) 0%, transparent 36%),
+        radial-gradient(circle at 92% 6%, rgba(212, 240, 231, 0.55) 0%, transparent 34%),
+        radial-gradient(circle at 50% 0%, rgba(255, 241, 208, 0.5) 0%, transparent 38%);
+      background-attachment: fixed;
+      color: #4A3B36;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { border: none; background: none; padding: 0; cursor: pointer; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    h1, h2, h3, p { margin: 0; }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Layout Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 28px 24px 40px; }
+    }
+
+    /* Cards & Surfaces */
+    .macaron-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #F3E5DD;
+      border-radius: 24px;
+      box-shadow: 0 8px 28px rgba(186, 138, 122, 0.08);
+      padding: 16px;
+    }
+    @media (min-width: 640px) {
+      .macaron-card { padding: 22px 24px; }
+    }
+
+    .missed-hero {
+      background: linear-gradient(135deg, #FFF0F3 0%, #FFE4EA 100%);
+      border: 2px solid #F4728A;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(225, 79, 106, 0.16);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .missed-hero { padding: 20px 22px; } }
+
+    .handbook-hero {
+      background: linear-gradient(135deg, #FFF7E6 0%, #FFF0D4 100%);
+      border: 2px solid #F3B359;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(220, 145, 45, 0.14);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .handbook-hero { flex-direction: row; align-items: center; justify-content: space-between; padding: 20px 22px; }
+    }
+
+    .handbook-claimed {
+      border-radius: 18px;
+      padding: 12px 16px;
+      background: #EEF9F4;
+      border: 1px solid #C6EAD8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #24664D;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.24); opacity: 0.7; }
+    }
+    .pulse-wrap { position: relative; width: 14px; height: 14px; flex-shrink: 0; display: inline-flex; }
+    .pulse-ring {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: #E11D48; opacity: 0.55; animation: softPulse 1.7s ease-in-out infinite;
+    }
+    .pulse-core { position: relative; width: 14px; height: 14px; border-radius: 999px; background: #E11D48; }
+
+    /* Header */
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .header-top { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .brand-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .avatar-box {
+      width: 56px; height: 56px; border-radius: 18px; flex-shrink: 0;
+      background: linear-gradient(135deg, #FFE2EA 0%, #FFF0D9 52%, #DFF5EC 100%);
+      border: 1px solid #F6D5DF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; box-shadow: 0 2px 8px rgba(186,138,122,0.1); user-select: none;
+    }
+    .title-wrap { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-line h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: #4A3B36; }
+    @media (min-width: 640px) { .title-line h1 { font-size: 23px; } }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #836F68; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 14px; font-size: 12px; font-weight: 600;
+      transition: opacity 0.15s, background-color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: linear-gradient(135deg, #EE7B94 0%, #E2627E 100%); color: #FFFFFF; box-shadow: 0 3px 10px rgba(226, 98, 126, 0.24); }
+    .btn-soft { background: #FAF3EF; color: #6B5751; border: 1px solid #EBDAD1; }
+    .btn-soft:hover { background: #F3E7E0; opacity: 1; }
+    .btn-white { background: #FFFFFF; color: #6B5751; border: 1px solid #EBDAD1; }
+    .btn-white:hover { background: #FAF1EB; opacity: 1; }
+    .btn-mint { background: #4BB58B; color: #FFFFFF; box-shadow: 0 2px 8px rgba(75, 181, 139, 0.22); }
+    .btn-mint-soft { background: #E8F8F1; color: #267357; border: 1px solid #BFE8D6; }
+    .btn-mint-soft:hover { background: #D7F3E7; opacity: 1; }
+    .btn-danger { background: #E11D48; color: #FFFFFF; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.22); }
+    .btn-danger-soft { background: #FFF0F2; color: #C82843; border: 1px solid #F7C2CC; }
+    .btn-amber { background: #E88B28; color: #FFFFFF; box-shadow: 0 2px 8px rgba(232, 139, 40, 0.24); }
+    .btn-amber-soft { background: #FFFFFF; color: #945110; border: 1px solid #F0C078; }
+    .btn-amber-soft:hover { background: #FFF8EB; opacity: 1; }
+    .btn-peach { background: #FFF6F0; color: #7D5E52; border: 1px solid #EED9CE; }
+    .btn-peach:hover { background: #FFEFE6; opacity: 1; }
+    .btn-rose-soft { background: #FFF8F9; color: #8A4453; border: 1px solid #F2C6CF; }
+    .btn-rose-soft:hover { background: #FFECEF; opacity: 1; }
+    .btn-sm { padding: 6px 11px; border-radius: 12px; }
+
+    /* Pills / Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      line-height: 1.45; white-space: nowrap;
+    }
+    .pill-sky { background: #E6F4FA; color: #2B6E8C; border: 1px solid #C2E3F2; }
+    .pill-pink { background: #FFF0F3; color: #BD3E5B; border: 1px solid #F7CAD5; }
+    .pill-lavender { background: #F3EEFF; color: #5D4B94; border: 1px solid #DDD3FA; }
+    .pill-mint { background: #E8F8F1; color: #267357; border: 1px solid #C3E9D8; }
+    .pill-mint-solid { background: #4BB58B; color: #FFFFFF; }
+    .pill-amber { background: #FFF2DF; color: #B35D12; border: 1px solid #F8D6A8; }
+    .pill-amber-solid { background: #E88B28; color: #FFFFFF; }
+    .pill-rose { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+    .pill-danger-solid { background: #E11D48; color: #FFFFFF; }
+    .pill-muted { background: #F4EFEA; color: #8E7B74; border: 1px solid #E5D8CF; }
+    .pill-primary-solid { background: #EE7B94; color: #FFFFFF; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #F4E6DE;
+    }
+    @media (min-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .kpi-card { border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 5px; }
+    .kpi-mint { background: #EEF9F4; border: 1px solid #CBEBD9; }
+    .kpi-danger { background: #FFF0F2; border: 2px solid #F3849A; }
+    .kpi-neutral { background: #FAF6F3; border: 1px solid #EFE2DA; }
+    .kpi-amber { background: #FFF6EA; border: 1px solid #F8D9B4; }
+    .kpi-lavender { background: #F5F1FF; border: 1px solid #DFD5FA; }
+    .kpi-label { font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .kpi-value { font-size: 21px; font-weight: 800; line-height: 1.2; }
+    .kpi-unit { font-size: 12px; font-weight: 400; }
+    .kpi-sub { font-size: 12px; }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: #D2F0E2; overflow: hidden; margin-top: 2px; }
+    .progress-fill { height: 100%; border-radius: 999px; background: #4BB58B; transition: width 0.3s ease; }
+
+    /* Missed Item Card */
+    .missed-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .missed-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; color: #9F1239; }
+    .missed-item {
+      padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.96);
+      border: 2px solid #FDA4AF; box-shadow: 0 2px 10px rgba(225,29,72,0.06);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .missed-item { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .missed-item-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    @media (min-width: 768px) {
+      .missed-item-actions { flex-direction: column; align-items: stretch; min-width: 175px; }
+    }
+    .missed-note-box {
+      font-size: 12px; color: #6B3B45; background: #FFF5F7;
+      padding: 7px 12px; border-radius: 12px; border: 1px solid #FBD5DE;
+    }
+
+    /* Two-column Spotlight Grid */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .spotlight-grid { grid-template-columns: 2fr 1fr; }
+    }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .section-title { font-size: 16px; font-weight: 800; color: #4A3B36; display: flex; align-items: center; gap: 8px; }
+    .section-sub { font-size: 12px; color: #88746D; margin-top: 2px; }
+
+    /* Visit Group Card */
+    .visits-stack { display: flex; flex-direction: column; gap: 12px; }
+    .visit-card {
+      padding: 16px; border-radius: 18px; border: 1px solid #F1E2D9; background: #FFFCF9;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .visit-card.soon { background: #FFF8EF; border-color: #F5CCA0; }
+    .visit-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .visit-date { font-weight: 800; font-size: 14px; color: #4A3B36; }
+    .visit-missed-hint {
+      padding: 8px 12px; border-radius: 12px; background: #FFF0F3;
+      border: 1px solid #F7B8C6; font-size: 12px; color: #B42343; font-weight: 500;
+    }
+    .visit-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 12px; border-radius: 14px; background: #FFFFFF; border: 1px solid #F2E4DC;
+    }
+    .visit-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: #8A756E; padding-top: 2px; }
+
+    /* Checklist & Tips */
+    .checklist-col { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .checklist-list { display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    .check-label {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px;
+      border-radius: 14px; background: #FFFBF8; border: 1px solid #F3E6DE;
+      cursor: pointer; user-select: none; transition: border-color 0.15s;
+    }
+    .check-label:hover { border-color: #F0B9C6; }
+    .check-label input { margin-top: 3px; accent-color: #E5738A; cursor: pointer; flex-shrink: 0; }
+    .check-done { text-decoration: line-through; color: #AD9992; }
+    .tips-box {
+      padding: 14px; border-radius: 16px;
+      background: linear-gradient(135deg, #F4FBF8 0%, #EEF7FC 100%);
+      border: 1px solid #D4ECE2; font-size: 12px;
+    }
+    .tips-box-title { font-weight: 800; color: #2D6D57; margin-bottom: 6px; }
+    .tips-box ul { list-style: disc; padding-left: 16px; color: #5A6E67; display: flex; flex-direction: column; gap: 4px; }
+
+    /* Tabs & Filters */
+    .tabs-bar {
+      display: flex; flex-direction: column; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid #F3E5DD;
+    }
+    @media (min-width: 640px) {
+      .tabs-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .tab-strip { display: flex; align-items: center; gap: 8px; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 16px; font-size: 12px; font-weight: 700;
+      background: #FFF7F2; color: #7D665F; border: 1.5px solid #F2DFD5; transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #FFEFF3; color: #C74B68; }
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, #EE7B94 0%, #E36480 100%);
+      color: #FFFFFF; border-color: #E36480;
+      box-shadow: 0 4px 12px rgba(227, 100, 128, 0.28);
+    }
+
+    .search-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .search-input {
+      width: 100%; padding: 8px 14px; border-radius: 14px;
+      background: #FFFBF8; border: 1px solid #EBDAD1; font-size: 12px; color: #4A3B36; outline: none;
+    }
+    .search-input:focus { border-color: #E5738A; }
+    @media (min-width: 640px) { .search-input { width: 240px; } }
+    .mobile-filter-toggle {
+      padding: 8px 12px; border-radius: 14px; border: 1px solid #EBDAD1;
+      background: #FFF8F4; font-size: 12px; color: #6B5751; flex-shrink: 0;
+    }
+    @media (min-width: 640px) { .mobile-filter-toggle { display: none; } }
+
+    .filter-bar {
+      display: none; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 12px; margin-top: 14px;
+    }
+    .filter-bar.open { display: flex; }
+    @media (min-width: 640px) {
+      .filter-bar.desktop-show { display: flex; }
+    }
+    .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .chip-btn {
+      padding: 4px 12px; border-radius: 999px; font-size: 12px;
+      background: #FFFFFF; color: #7A655E; border: 1px solid #ECD9D0; transition: all 0.15s;
+    }
+    .chip-btn:hover { background: #FFF3F6; border-color: #F2B5C4; }
+    .chip-btn[aria-pressed="true"] { background: #FDE7EC; color: #BD3E5B; border-color: #EC8FA4; font-weight: 700; }
+
+    /* Panel Container */
+    .panel { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Timeline Stage Cards */
+    .stage-box { border: 1px solid #F1E2D9; border-radius: 18px; overflow: hidden; background: #FFFFFF; }
+    .stage-box.has-overdue { border-color: #F59EB0; }
+    .stage-head {
+      padding: 10px 16px; border-bottom: 1px solid #F3E3D8; background: #FFF7F1;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .stage-head.done { background: #F1FBF6; border-bottom-color: #D5F0E3; }
+    .stage-head.overdue { background: #FFF0F3; border-bottom-color: #F7B8C6; }
+    .stage-dot { width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; }
+    .stage-rows > .v-row + .v-row { border-top: 1px solid #F5EAE3; }
+    .v-row {
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition: background-color 0.15s;
+    }
+    .v-row:hover { background: #FFFBF8; }
+    .v-row.overdue { background: #FFF7F8; }
+    @media (min-width: 640px) {
+      .v-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .v-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .v-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .v-name { font-weight: 800; font-size: 14px; color: #4A3B36; }
+    .v-name.exempt { text-decoration: line-through; color: #9E8A83; }
+    .v-meta { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 12px; color: #88746D; }
+    .v-notes { font-size: 12px; color: #8F7A73; }
+    .v-notes.overdue { color: #A62843; font-weight: 600; }
+    .v-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Checkups 7+2 */
+    .ck-intro {
+      padding: 16px; border-radius: 18px;
+      background: linear-gradient(90deg, #F2FAF6 0%, #FFF8EE 50%, #FFF2F6 100%);
+      border: 1px solid #ECDCD3; font-size: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .ck-pillars { display: grid; grid-template-columns: 1fr; gap: 8px; color: #5E4E48; }
+    @media (min-width: 640px) { .ck-pillars { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .ck-pillars { grid-template-columns: repeat(4, 1fr); } }
+    .ck-pillar { padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.88); border: 1px solid #F0E3DB; }
+    .ck-old-note { color: #854D10; background: #FFF5E2; padding: 9px 12px; border-radius: 12px; border: 1px solid #F7D7A3; }
+
+    .ck-card { border-radius: 18px; border: 1px solid #F1E2D9; background: #FFFFFF; overflow: hidden; }
+    .ck-card.active { border-color: #F0B96B; background: #FFFDF8; }
+    .ck-card-top { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) {
+      .ck-card-top { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .ck-detail {
+      padding: 14px 16px 16px; border-top: 1px solid #F4E6DE; background: #FFFBF8;
+      display: grid; grid-template-columns: 1fr; gap: 12px; font-size: 12px;
+    }
+    @media (min-width: 1024px) { .ck-detail { grid-template-columns: repeat(2, 1fr); } }
+    .ck-box { padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #F2E4DC; display: flex; flex-direction: column; gap: 8px; }
+    .ck-list { display: flex; flex-direction: column; gap: 6px; color: #54443F; line-height: 1.55; }
+    .ck-alert-li { color: #A62843; font-weight: 600; background: #FFF5F7; padding: 5px 10px; border-radius: 10px; }
+
+    /* Yearly & Clinics Grids */
+    .two-col-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) { .two-col-grid { grid-template-columns: repeat(2, 1fr); } }
+    .year-card { border-radius: 18px; padding: 16px; border: 1px solid #F1E2D9; background: #FFFCF9; display: flex; flex-direction: column; gap: 10px; }
+    .year-card.now { background: #FFF5F8; border-color: #F5B8C7; }
+    .year-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #F2E4DC; }
+    .year-entry {
+      width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #F2E4DC;
+      font-size: 12px; transition: border-color 0.15s;
+    }
+    .year-entry:hover { border-color: #EE7B94; }
+    .year-entry.overdue { background: #FFF0F3; border-color: #F48A9F; }
+    .year-entry.ck { background: #F0F9FD; border-color: #C6E4F3; }
+    .year-entry.ck:hover { border-color: #5CAAD0; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .clinic-card { padding: 16px; border-radius: 18px; background: #FFFCF9; border: 1px solid #F1E2D9; display: flex; flex-direction: column; gap: 10px; }
+    .clinic-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .clinic-chip {
+      padding: 4px 10px; border-radius: 10px; font-size: 12px; background: #FFFFFF;
+      border: 1px solid #EFE0D7; color: #5B4943;
+    }
+    .clinic-chip:hover { border-color: #EE7B94; }
+    .clinic-chip.overdue { background: #FFF0F3; border-color: #F48A9F; color: #BE123C; font-weight: 700; }
+
+    .self-list { border: 1px solid #EFE0D7; border-radius: 18px; overflow: hidden; background: #FFFFFF; }
+    .self-row {
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 12px;
+    }
+    .self-row + .self-row { border-top: 1px solid #F5EAE3; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(74, 59, 54, 0.42); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: #FFFFFF; border: 2px solid #F2DFD5; border-radius: 24px;
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      padding: 20px; box-shadow: 0 20px 50px rgba(74, 59, 54, 0.22);
+      display: flex; flex-direction: column; gap: 14px; font-size: 12px;
+    }
+    .modal-box.sm { max-width: 430px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #F4E6DE; }
+    .modal-head h3 { font-size: 16px; font-weight: 800; color: #4A3B36; }
+    .close-btn { width: 28px; height: 28px; border-radius: 999px; color: #8B766F; display: inline-flex; align-items: center; justify-content: center; }
+    .close-btn:hover { background: #FFF0F3; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 520px) { .form-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .form-grid-2-fixed { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .span-2 { grid-column: 1 / -1; }
+    .field-label { display: block; color: #7D6861; font-weight: 600; margin-bottom: 4px; }
+    .field-input, .field-select, .field-textarea {
+      width: 100%; padding: 8px 12px; border-radius: 12px;
+      background: #FFFBF8; border: 1px solid #EBDAD1; color: #4A3B36; outline: none;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: #E5738A; }
+    .roc-hint { color: #9A857E; margin-top: 4px; min-height: 16px; }
+    .quick-clinics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .q-clinic { padding: 3px 8px; border-radius: 8px; font-size: 12px; }
+    .modal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #F4E6DE; }
+
+    /* Footer & Toast */
+    footer { text-align: center; font-size: 12px; color: #9C8881; padding-bottom: 12px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 60;
+      padding: 10px 16px; border-radius: 16px; background: #4A3B36; color: #FFFBF7;
+      font-size: 12px; font-weight: 600; box-shadow: 0 10px 28px rgba(74, 59, 54, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Card -->
+    <header class="macaron-card">
+      <div class="header-top">
+        <div class="brand-row">
+          <div class="avatar-box" aria-hidden="true">🍼</div>
+          <div class="title-wrap">
+            <div class="title-line">
+              <h1 id="baby-title">小寶貝 疫苗與兒童健檢提醒手冊</h1>
+              <span id="baby-age-badge" class="pill pill-sky"></span>
+            </div>
+            <div id="baby-meta" class="meta-line"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-add-vaccine" type="button" class="btn btn-primary"><span>＋</span><span>新增疫苗</span></button>
+          <button id="btn-settings" type="button" class="btn btn-soft"><span>⚙️</span><span>寶寶設定</span></button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div id="kpi-grid" class="kpi-grid"></div>
+    </header>
+
+    <!-- Prominent Alerts -->
+    <div id="missed-container" class="hidden"></div>
+    <div id="handbook-banner"></div>
+
+    <!-- Upcoming Visits + Checklist -->
+    <section class="spotlight-grid">
+      <div class="macaron-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span>🔔</span><span>近期應施打排程（依回診日合併）</span></h2>
+            <p class="section-sub">同日期疫苗合併呈現，並標註可順道安排的兒童健檢 7+2 次數</p>
+          </div>
+          <span id="upcoming-count-pill" class="pill pill-amber"></span>
+        </div>
+        <div id="upcoming-visits" class="visits-stack"></div>
+      </div>
+
+      <div class="macaron-card checklist-col">
+        <div>
+          <h2 class="section-title" style="margin-bottom:12px;"><span>🎒</span><span>回診／健檢必帶清單</span></h2>
+          <div id="checklist-items" class="checklist-list"></div>
+        </div>
+        <div class="tips-box">
+          <div class="tips-box-title">🌸 貼心小叮嚀</div>
+          <ul>
+            <li>兒童預防保健 7+2 新制提供於<strong>兒科、家醫科等健保特約醫事機構</strong>，補助免費健檢（僅需負擔院所掛號費）。</li>
+            <li>公費與自費疫苗多數可同日不同部位施打，預約時可先向診所確認。</li>
+            <li>施打完畢後請於診所休息觀察 15–30 分鐘再返家。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tabs Card -->
+    <section class="macaron-card">
+      <div class="tabs-bar">
+        <div class="tab-strip" role="tablist">
+          <button type="button" role="tab" data-tab="timeline" aria-selected="true" class="tab-btn">📋 疫苗時程清單</button>
+          <button type="button" role="tab" data-tab="checkups" aria-selected="false" class="tab-btn">🩺 兒童健檢 7+2</button>
+          <button type="button" role="tab" data-tab="yearly" aria-selected="false" class="tab-btn">🗓️ 年度行程總覽</button>
+          <button type="button" role="tab" data-tab="clinics" aria-selected="false" class="tab-btn">🏥 診所與自費明細</button>
+        </div>
+
+        <div id="timeline-search-wrap" class="search-wrap">
+          <input id="search-input" type="search" class="search-input" placeholder="搜尋疫苗名稱、診所或備註..." />
+          <button id="btn-toggle-filters" type="button" class="mobile-filter-toggle">篩選</button>
+        </div>
+      </div>
+
+      <div id="filter-bar" class="filter-bar desktop-show">
+        <div class="filter-group">
+          <span style="color:#8B766F;margin-right:2px;">狀態：</span>
+          <button type="button" data-status-filter="all" aria-pressed="true" class="chip-btn">全部</button>
+          <button type="button" data-status-filter="overdue" aria-pressed="false" class="chip-btn">🚨 漏打逾期</button>
+          <button type="button" data-status-filter="pending" aria-pressed="false" class="chip-btn">待施打</button>
+          <button type="button" data-status-filter="done" aria-pressed="false" class="chip-btn">已完成</button>
+          <button type="button" data-status-filter="exempt" aria-pressed="false" class="chip-btn">免打</button>
+        </div>
+        <div class="filter-group">
+          <span style="color:#8B766F;margin-right:2px;">類別：</span>
+          <button type="button" data-type-filter="all" aria-pressed="true" class="chip-btn">全部</button>
+          <button type="button" data-type-filter="public" aria-pressed="false" class="chip-btn">公費</button>
+          <button type="button" data-type-filter="self" aria-pressed="false" class="chip-btn">自費</button>
+        </div>
+      </div>
+
+      <div id="panel-timeline" class="panel"></div>
+      <div id="panel-checkups" class="panel hidden"></div>
+      <div id="panel-yearly" class="panel hidden"></div>
+      <div id="panel-clinics" class="panel hidden"></div>
+    </section>
+
+    <footer>
+      資料來源：兒童健康手冊預防接種紀錄、衛生福利部國民健康署「115年7月1日起兒童預防保健服務 7+2」新制與加值手冊｜實際安排仍請以醫師評估為準
+    </footer>
+  </div>
+
+  <!-- Edit / Add Vaccine Modal -->
+  <div id="vaccine-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">編輯疫苗紀錄</h3>
+        <button id="modal-close" type="button" class="close-btn">✕</button>
+      </div>
+      <form id="vaccine-form" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="f-id" />
+        <div class="form-grid-2">
+          <div class="span-2">
+            <label class="field-label">疫苗名稱 *</label>
+            <input id="f-name" type="text" required class="field-input" />
+          </div>
+          <div>
+            <label class="field-label">劑次 *</label>
+            <input id="f-dose" type="text" required placeholder="例如：第1劑、追加劑" class="field-input" />
+          </div>
+          <div>
+            <label class="field-label">適合接種年齡</label>
+            <input id="f-age" type="text" placeholder="例如：出生滿15個月" class="field-input" />
+          </div>
+        </div>
+
+        <div class="form-grid-2-fixed">
+          <div>
+            <label class="field-label">公費／自費</label>
+            <select id="f-type" class="field-select">
+              <option value="public">公費疫苗</option>
+              <option value="self">自費疫苗</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">目前狀態</label>
+            <select id="f-status" class="field-select">
+              <option value="pending">待施打</option>
+              <option value="done">已完成</option>
+              <option value="exempt">免打／不需施打</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label">預約／建議日期</label>
+            <input id="f-scheduled" type="date" class="field-input" />
+            <div id="f-scheduled-roc" class="roc-hint"></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label class="field-label" style="margin:0;">實際接種日期</label>
+              <button id="btn-set-today" type="button" style="color:#D45371;font-weight:700;font-size:12px;">帶入今天並完成</button>
+            </div>
+            <input id="f-actual" type="date" class="field-input" />
+            <div id="f-actual-roc" class="roc-hint"></div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label">接種單位／診所</label>
+            <input id="f-clinic" type="text" placeholder="輸入診所名稱" class="field-input" />
+            <div class="quick-clinics">
+              <button type="button" data-quick-clinic="大心診所" class="q-clinic pill-pink">大心診所</button>
+              <button type="button" data-quick-clinic="安田婦產科診所" class="q-clinic pill-amber">安田婦產科</button>
+              <button type="button" data-quick-clinic="小貝小兒科診所" class="q-clinic pill-lavender">小貝小兒科</button>
+              <button type="button" data-quick-clinic="新正薪醫院" class="q-clinic pill-mint">新正薪醫院</button>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">費用（選填，新台幣）</label>
+            <input id="f-cost" type="number" min="0" step="50" placeholder="例如：6500" class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">備註（施打部位、廠牌、副作用觀察等）</label>
+          <textarea id="f-notes" rows="2" class="field-textarea"></textarea>
+        </div>
+
+        <div class="modal-foot">
+          <div><button id="btn-delete-item" type="button" class="btn btn-danger-soft hidden">刪除</button></div>
+          <div style="display:flex;gap:8px;">
+            <button id="modal-cancel" type="button" class="btn btn-white">取消</button>
+            <button type="submit" class="btn btn-primary">儲存變更</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkup Modal -->
+  <div id="checkup-modal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 id="cm-title">記錄兒童健檢</h3>
+        <button id="cm-close" type="button" class="close-btn">✕</button>
+      </div>
+      <form id="checkup-form" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="cm-id" />
+        <div class="form-grid-2-fixed">
+          <div>
+            <label class="field-label">狀態</label>
+            <select id="cm-status" class="field-select">
+              <option value="pending">尚未檢查</option>
+              <option value="done">已完成健檢</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">檢查日期</label>
+            <input id="cm-date" type="date" class="field-input" />
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div>
+            <label class="field-label">身高 (cm)</label>
+            <input id="cm-height" type="text" placeholder="如 78.5" class="field-input" />
+          </div>
+          <div>
+            <label class="field-label">體重 (kg)</label>
+            <input id="cm-weight" type="text" placeholder="如 10.2" class="field-input" />
+          </div>
+          <div>
+            <label class="field-label">頭圍 (cm)</label>
+            <input id="cm-head" type="text" placeholder="如 46.5" class="field-input" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label">醫療院所</label>
+          <input id="cm-clinic" type="text" placeholder="例如：大心診所" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">想問醫師的問題／健檢備註</label>
+          <textarea id="cm-notes" rows="2" class="field-textarea"></textarea>
+        </div>
+        <div class="modal-foot" style="justify-content:flex-end;">
+          <button id="cm-cancel" type="button" class="btn btn-white">取消</button>
+          <button type="submit" class="btn btn-primary">儲存健檢紀錄</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3>寶寶基本設定</h3>
+        <button id="settings-close" type="button" class="close-btn">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="field-label">寶寶暱稱</label>
+          <input id="s-baby-name" type="text" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">寶寶出生日期（民國 114/10/04）</label>
+          <input id="s-baby-dob" type="date" class="field-input" />
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:#FFF9EF;border:1px solid #F5D9A8;cursor:pointer;">
+          <input id="s-handbook" type="checkbox" style="accent-color:#E5738A;" />
+          <span style="color:#6B4E1E;font-weight:600;">已向診所領取《兒童預防保健服務加值手冊》</span>
+        </label>
+        <button id="btn-save-profile" type="button" class="btn btn-primary" style="width:100%;padding:10px;">儲存設定</button>
+      </div>
+      <div style="padding-top:12px;border-top:1px solid #F4E6DE;display:flex;flex-direction:column;gap:8px;">
+        <p style="color:#8B766F;">所有打卡與健檢紀錄皆自動儲存於此瀏覽器中。</p>
+        <button id="btn-reset-data" type="button" class="btn btn-danger-soft" style="width:100%;">↺ 重置為原始紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'baby_vaccine_tracker_official_v1';
+
+    const DEFAULT_PROFILE = {
+      babyName: '小寶貝',
+      dob: '2025-10-04',
+      handbookClaimed: false
+    };
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c0', text: '📘 向診所免費領取《兒童預防保健服務加值手冊》（持有舊版手冊必領！）', checked: false },
+      { id: 'c1', text: '攜帶「舊版兒童健康手冊（黃卡）」＋「健保卡」＋（領取後）「加值手冊」', checked: false },
+      { id: 'c2', text: '提醒醫師確認補打「13 價肺炎鏈球菌疫苗第 3 劑」', checked: false },
+      { id: 'c3', text: '出發前先致電診所確認預約時間、健檢時段與疫苗庫存', checked: false },
+      { id: 'c4', text: '健檢前先填妥《加值手冊》家長紀錄事項，確認寶寶當日無發燒', checked: false }
+    ];
+
+    const DEFAULT_VACCINES = [
+      { id: 'v01', ageStage: '出生24小時內', stageOrder: 1, name: 'B型肝炎免疫球蛋白 (HBIG)', dose: '一劑', type: 'public', scheduledDate: '2025-10-04', actualDate: '', clinic: '不用注射', status: 'exempt', cost: null, notes: '黃卡蓋章「不用注射」' },
+      { id: 'v02', ageStage: '出生24小時內', stageOrder: 1, name: 'B型肝炎疫苗', dose: '第1劑', type: 'public', scheduledDate: '2025-10-05', actualDate: '2025-10-05', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '上午 09:10 施打' },
+
+      { id: 'v03', ageStage: '出生滿1個月', stageOrder: 2, name: 'B型肝炎疫苗', dose: '第2劑', type: 'public', scheduledDate: '2025-11-05', actualDate: '2025-11-05', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '標記 L（左腿）' },
+
+      { id: 'v04', ageStage: '出生滿2個月', stageOrder: 3, name: '13價結合型肺炎鏈球菌疫苗 (PCV13)', dose: '第1劑', type: 'public', scheduledDate: '2025-12-10', actualDate: '2025-12-10', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '標記 R（右腿）' },
+      { id: 'v05', ageStage: '出生滿2個月', stageOrder: 3, name: '五合一疫苗（白喉破傷風百日咳/b型嗜血桿菌/小兒麻痺）', dose: '第1劑', type: 'public', scheduledDate: '2025-12-10', actualDate: '2025-12-10', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '標記 L（左腿）' },
+      { id: 'v06', ageStage: '出生滿2個月', stageOrder: 3, name: '輪狀病毒疫苗（口服三劑型）', dose: '第1劑', type: 'self', scheduledDate: '2025-12-10', actualDate: '2025-12-10', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '自費口服疫苗' },
+
+      { id: 'v07', ageStage: '出生滿3～4個月', stageOrder: 4, name: '高端腸病毒71型疫苗', dose: '第1劑', type: 'self', scheduledDate: '2026-01-28', actualDate: '2026-01-28', clinic: '小貝小兒科診所', status: 'done', cost: null, notes: '登錄於黃卡續2空白欄' },
+
+      { id: 'v08', ageStage: '出生滿4個月', stageOrder: 5, name: '13價結合型肺炎鏈球菌疫苗 (PCV13)', dose: '第2劑', type: 'public', scheduledDate: '2026-02-11', actualDate: '2026-02-11', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '標記 R（右腿）' },
+      { id: 'v09', ageStage: '出生滿4個月', stageOrder: 5, name: '五合一疫苗', dose: '第2劑', type: 'public', scheduledDate: '2026-02-11', actualDate: '2026-02-11', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '標記 L（左腿）' },
+      { id: 'v10', ageStage: '出生滿4個月', stageOrder: 5, name: '輪狀病毒疫苗（口服三劑型）', dose: '第2劑', type: 'self', scheduledDate: '2026-02-11', actualDate: '2026-02-11', clinic: '安田婦產科診所', status: 'done', cost: null, notes: '自費口服疫苗' },
+
+      { id: 'v11', ageStage: '出生滿5個月', stageOrder: 6, name: '卡介苗 (BCG)', dose: '一劑', type: 'public', scheduledDate: '2026-03-04', actualDate: '2026-03-05', clinic: '新正薪醫院', status: 'done', cost: null, notes: '建議出生滿5–8個月施打，已完成免於小一補種' },
+      { id: 'v12', ageStage: '出生滿5個月', stageOrder: 6, name: '高端腸病毒71型疫苗', dose: '第2劑', type: 'self', scheduledDate: '2026-03-25', actualDate: '2026-03-25', clinic: '小貝小兒科診所', status: 'done', cost: null, notes: '與第1劑間隔約2個月' },
+
+      { id: 'v13', ageStage: '出生滿6個月', stageOrder: 7, name: 'RSV 長效型單株抗體', dose: '第1劑 (100mg)', type: 'self', scheduledDate: '2026-04-07', actualDate: '2026-04-07', clinic: '大心診所', status: 'done', cost: null, notes: '手冊勾選 100mg 劑量' },
+      { id: 'v14', ageStage: '出生滿6個月', stageOrder: 7, name: 'B型腦膜炎雙球菌疫苗 (MenB)', dose: '第1劑', type: 'self', scheduledDate: '2026-04-07', actualDate: '2026-04-07', clinic: '大心診所', status: 'done', cost: 6500, notes: '與 RSV 同日施打（自費 6,500 元）' },
+      { id: 'v15', ageStage: '出生滿6個月', stageOrder: 7, name: 'B型肝炎疫苗', dose: '第3劑', type: 'public', scheduledDate: '2026-04-15', actualDate: '2026-04-15', clinic: '大心診所', status: 'done', cost: null, notes: '完成 B 肝三劑基礎接種' },
+      { id: 'v16', ageStage: '出生滿6個月', stageOrder: 7, name: '五合一疫苗', dose: '第3劑', type: 'public', scheduledDate: '2026-04-15', actualDate: '2026-04-15', clinic: '大心診所', status: 'done', cost: null, notes: '' },
+      { id: 'v17', ageStage: '出生滿6個月', stageOrder: 7, name: '輪狀病毒疫苗（口服三劑型）', dose: '第3劑', type: 'self', scheduledDate: '2026-04-15', actualDate: '2026-04-15', clinic: '大心診所', status: 'done', cost: 1900, notes: '完成三劑時程；手冊備註金額 1,900 元' },
+
+      { id: 'v18', ageStage: '出生滿8個月', stageOrder: 8, name: 'B型腦膜炎雙球菌疫苗 (MenB)', dose: '第2劑', type: 'self', scheduledDate: '2026-06-07', actualDate: '2026-06-08', clinic: '大心診所', status: 'done', cost: 6500, notes: '與第1劑間隔2個月（自費 6,500 元）' },
+
+      { id: 'v19', ageStage: '出生滿11～12個月', stageOrder: 9, name: 'RSV 長效型單株抗體', dose: '第2劑', type: 'self', scheduledDate: '2026-09-25', actualDate: '', clinic: '', status: 'exempt', cost: null, notes: '已確認免打（無需接種第2劑）' },
+      { id: 'v20', ageStage: '出生滿12個月', stageOrder: 10, name: '流感疫苗（115年度）', dose: '第1劑', type: 'public', scheduledDate: '2026-10-06', actualDate: '2026-10-06', clinic: '大心診所', status: 'done', cost: null, notes: '廠牌 GSK（未滿9歲初次接種需打兩劑）' },
+      { id: 'v21', ageStage: '出生滿12個月', stageOrder: 10, name: '麻疹腮腺炎德國麻疹混合疫苗 (MMR)', dose: '第1劑', type: 'public', scheduledDate: '2026-10-04', actualDate: '2026-10-15', clinic: '大心診所', status: 'done', cost: null, notes: '' },
+      { id: 'v22', ageStage: '出生滿12個月', stageOrder: 10, name: '水痘疫苗', dose: '第1劑', type: 'public', scheduledDate: '2026-10-04', actualDate: '2026-10-15', clinic: '大心診所', status: 'done', cost: null, notes: '與 MMR 同日施打' },
+      { id: 'v23', ageStage: '出生滿12個月', stageOrder: 10, name: '流感疫苗（115年度・隔4週）', dose: '第2劑', type: 'public', scheduledDate: '2026-11-06', actualDate: '2026-11-09', clinic: '大心診所', status: 'done', cost: null, notes: '已完成初次兩劑，之後每年接種1劑即可' },
+
+      { id: 'v24', ageStage: '出生滿12至15個月', stageOrder: 11, name: '13價結合型肺炎鏈球菌疫苗 (PCV13)', dose: '第3劑', type: 'public', scheduledDate: '2026-11-06', actualDate: '', clinic: '大心診所', status: 'pending', cost: null, notes: '原預約 115/11/06 漏打！建議直接於滿 15 個月（116/01/04）回診時詢問醫師一併補打。' },
+
+      { id: 'v25', ageStage: '出生滿15個月', stageOrder: 12, name: '日本腦炎疫苗（活性減毒）', dose: '第1劑', type: 'public', scheduledDate: '2027-01-04', actualDate: '', clinic: '大心診所', status: 'pending', cost: null, notes: '滿15個月施打，可一併安排「第5次兒童健檢」與領取《加值手冊》' },
+      { id: 'v26', ageStage: '出生滿15個月', stageOrder: 12, name: 'B型腦膜炎雙球菌疫苗 (MenB)', dose: '追加劑 (<2歲)', type: 'self', scheduledDate: '2027-01-04', actualDate: '', clinic: '大心診所', status: 'pending', cost: 6500, notes: '前兩劑於大心診所施打；自費 6,500 元，預約 116/01/04' },
+      { id: 'v27', ageStage: '出生滿15～16個月', stageOrder: 13, name: '高端腸病毒71型疫苗', dose: '第3劑', type: 'self', scheduledDate: '2027-01-28', actualDate: '', clinic: '小貝小兒科診所', status: 'pending', cost: 4300, notes: '前兩劑於小貝小兒科診所施打；自費 4,300 元' },
+
+      { id: 'v28', ageStage: '出生滿18個月', stageOrder: 14, name: '五合一疫苗', dose: '第4劑', type: 'public', scheduledDate: '2027-04-15', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '預約 116/04/15，可順道安排「第6次兒童健檢（1歲半～2歲）」' },
+      { id: 'v29', ageStage: '出生滿18個月', stageOrder: 14, name: 'A型肝炎疫苗', dose: '第1劑', type: 'public', scheduledDate: '2027-04-15', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '預約 116/04/15，與五合一第4劑同日' },
+
+      { id: 'v30', ageStage: '出生滿1歲至2歲', stageOrder: 15, name: '流感疫苗（116年度）', dose: '每年1劑', type: 'public', scheduledDate: '2027-10-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '每年10月起開打；因115年已完成初次兩劑，之後僅需1劑' },
+      { id: 'v31', ageStage: '出生滿2歲至2歲3個月', stageOrder: 16, name: 'A型肝炎疫苗', dose: '第2劑', type: 'public', scheduledDate: '2027-10-15', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '須與第1劑至少間隔6個月（最快 116/10/15，也可於滿2歲3個月與日本腦炎第2劑同日施打）' },
+      { id: 'v32', ageStage: '出生滿2歲3個月', stageOrder: 17, name: '日本腦炎疫苗（活性減毒）', dose: '第2劑', type: 'public', scheduledDate: '2028-01-04', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '須與第1劑至少間隔12個月；可順道安排「第7次兒童健檢（2歲～3歲）」' },
+
+      { id: 'v33', ageStage: '出生滿2歲至3歲', stageOrder: 18, name: '流感疫苗（117年度）', dose: '每年1劑', type: 'public', scheduledDate: '2028-10-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '預約 117/10/01' },
+      { id: 'v34', ageStage: '出生滿3歲至4歲', stageOrder: 19, name: '流感疫苗（118年度）', dose: '每年1劑', type: 'public', scheduledDate: '2029-10-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '預約 118/10/01' },
+      { id: 'v35', ageStage: '出生滿4歲至6歲', stageOrder: 20, name: '水痘疫苗', dose: '第2劑', type: 'self', scheduledDate: '2029-10-04', actualDate: '', clinic: '', status: 'pending', cost: 2600, notes: '預約滿4歲 118/10/04；自費 2,600 元，可搭配「第8次兒童健檢（3歲～5歲）」' },
+
+      { id: 'v36', ageStage: '出生滿4歲至5歲', stageOrder: 21, name: '流感疫苗（119年度）', dose: '每年1劑', type: 'public', scheduledDate: '2030-10-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '每年10月起接種' },
+      { id: 'v37', ageStage: '出生滿5歲至入國小前', stageOrder: 22, name: '四合一疫苗（白喉破傷風百日咳/不活化小兒麻痺）', dose: '一劑', type: 'public', scheduledDate: '2030-10-04', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '預約 119/10/04，可搭配「第9次兒童健檢（5歲～未滿7歲）」' },
+      { id: 'v38', ageStage: '出生滿5歲至入國小前', stageOrder: 22, name: '麻疹腮腺炎德國麻疹混合疫苗 (MMR)', dose: '第2劑', type: 'public', scheduledDate: '2030-10-04', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '預約 119/10/04，與四合一疫苗同日施打' },
+
+      { id: 'v39', ageStage: '出生滿5歲至6歲', stageOrder: 23, name: '流感疫苗（120年度）', dose: '每年1劑', type: 'public', scheduledDate: '2031-10-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '每年10月起接種' },
+      { id: 'v40', ageStage: '出生滿6歲至入國小前', stageOrder: 24, name: '流感疫苗（121年度）', dose: '每年1劑', type: 'public', scheduledDate: '2032-10-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '每年10月起接種；入小學後於校園每年接種' },
+
+      { id: 'v41', ageStage: '出生滿11歲以上', stageOrder: 25, name: '減量白喉破傷風非細胞性百日咳混合疫苗 (Tdap)', dose: '一劑', type: 'self', scheduledDate: '2036-10-04', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '滿11歲以上可經醫師諮詢自費接種' },
+      { id: 'v42', ageStage: '國中二年級', stageOrder: 26, name: '人類乳突病毒疫苗 (HPV)', dose: '第1劑', type: 'public', scheduledDate: '2038-09-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '依屆時公費政策與校園時程接種' },
+      { id: 'v43', ageStage: '國中二年級', stageOrder: 26, name: '人類乳突病毒疫苗 (HPV)', dose: '第2劑', type: 'public', scheduledDate: '2039-03-01', actualDate: '', clinic: '', status: 'pending', cost: null, notes: '與第1劑間隔約6個月' }
+    ];
+
+    const DEFAULT_CHECKUPS = [
+      {
+        id: 'ck5', num: 5, stage: '幼兒期', ageLabel: '1 歲 ～ 1 歲半',
+        startDate: '2026-10-04', endDate: '2027-04-04', isNewRuleSplit: false,
+        pairVaccine: '可搭配 116/01/04 滿 15 個月疫苗回診一起檢查，並領取《加值手冊》！',
+        status: 'pending', actualDate: '', clinic: '', height: '', weight: '', head: '', notes: '',
+        prepItems: [
+          '【生活】確認三餐＋2–3次點心、大便形狀、睡眠、每週至少5天親子共讀、1,000ppm 含氟牙膏（米粒大小）早晚刷牙、未滿2歲不看螢幕',
+          '【警訊題 ※】能由躺的姿勢（俯臥或仰躺均可）自己坐起來嗎？',
+          '【發展】15 個月大以後能不扶東西自行行走、用拇指食指指尖捏起小東西（葡萄乾/豆子）',
+          '【發展】聽懂幾個單字意義、會說 1–2 個有意義單字（抱抱/媽媽）、用手指表達需求、會掀開手帕找玩具、會拍拍手/拜拜'
+        ],
+        guidance: [
+          '1 歲後開始使用學習杯與湯匙，逐步戒斷奶瓶；2 歲以下不建議低脂或脫脂乳品',
+          '每半年定期看牙醫及牙齒塗氟；未滿 2 歲不看螢幕',
+          '同室不同床、避免墜樓與溺水、乘車使用後向式安全座椅於後座'
+        ]
+      },
+      {
+        id: 'ck6', num: 6, stage: '幼兒期', ageLabel: '1 歲半 ～ 2 歲',
+        startDate: '2027-04-04', endDate: '2027-10-04', isNewRuleSplit: false,
+        pairVaccine: '可搭配 116/04/15 滿 18 個月五合一第 4 劑＋A 肝第 1 劑回診！',
+        status: 'pending', actualDate: '', clinic: '', height: '', weight: '', head: '', notes: '',
+        prepItems: [
+          '【生活】戒斷奶瓶改用學習杯湯匙、每週5天親子共讀、含氟 1,000ppm 牙膏早晚刷牙、未滿2歲不看螢幕',
+          '【警訊題 ※】會說 5 個以上有意義的單字了嗎？',
+          '【警訊題 ※】會聽從簡單口頭指令嗎？（例：去拿鞋鞋）',
+          '【警訊題 ※】會用肢體動作表達（點頭謝謝、揮手再見）、會用手指向有興趣的東西與人分享嗎？',
+          '【警訊題 ※】會用相似物品假扮替代玩具（拿積木當汽車）、會正確指認 1–2 樣圖片物品或動物嗎？',
+          '【發展】牽手或扶欄杆上樓、蹲下撿東西、吸管喝水、指出 3 個身體部位、自己用湯匙吃飯'
+        ],
+        guidance: [
+          '避免含糖與含咖啡因飲料，固定地點坐高腳椅與家人共餐',
+          '每半年定期看牙醫塗氟；滿 2 歲後每日看螢幕不超過 1 小時',
+          '浴室防滑、藥品清潔劑鎖高處、切勿單獨留車內或靠近水域'
+        ]
+      },
+      {
+        id: 'ck7', num: 7, stage: '幼兒期', ageLabel: '2 歲 ～ 3 歲',
+        startDate: '2027-10-04', endDate: '2028-10-04', isNewRuleSplit: false,
+        pairVaccine: '可搭配 117/01/04 滿 2 歲 3 個月日本腦炎第 2 劑（或年度流感）回診！',
+        status: 'pending', actualDate: '', clinic: '', height: '', weight: '', head: '', notes: '',
+        prepItems: [
+          '【警訊題 ※】能由大人牽著 1 隻手或自己扶欄杆下樓梯嗎？',
+          '【警訊題 ※】會正確指認圖中所有物品或動物（鉛筆、鞋子、魚、杯子、飛機、書）嗎？',
+          '【警訊題 ※】至少有 10 個穩定使用的語詞、能正確指出至少 6 個身體部位（頭手腳眼耳鼻嘴）嗎？',
+          '【警訊題 ※】會有假扮的玩法嗎？（例：餵玩偶吃東西）',
+          '【發展】雙腳離地跳躍、疊高 4 塊積木、2 字組合短句、自行脫鞋襪、遵循連續 2 步驟指令',
+          '【特別提醒】若語言發展遲緩或具聽力損傷危險因子，請安排聽力評估！'
+        ],
+        guidance: [
+          '餐前 2 小時不給點心、規定合理用餐時間（約 30 分鐘）、用餐不看 3C',
+          '用眼 30 分鐘休息 10 分鐘，每日螢幕不超過 1 小時；牙縫須用牙線棒清潔',
+          '教導過馬路「停看聽」並牽住孩子手腕；確實使用汽車安全座椅'
+        ]
+      },
+      {
+        id: 'ck8', num: 8, stage: '學齡前期 (+1 新制)', ageLabel: '3 歲 ～ 5 歲',
+        startDate: '2028-10-04', endDate: '2030-10-04', isNewRuleSplit: true,
+        pairVaccine: '7+2 新制學齡前期新增分段！可搭配 118/10/04 滿 4 歲自費水痘第 2 劑回診。',
+        status: 'pending', actualDate: '', clinic: '', height: '', weight: '', head: '', notes: '',
+        prepItems: [
+          '【生活】確認飲食、排便、睡眠狀況；每天使用含氟 1,000ppm 牙膏刷牙兩次；控制每日接觸螢幕時間（不超過 1 小時）',
+          '【警訊題 ※】會從樓梯最後 1 階雙腳跳下嗎？能踏動三輪車前進嗎？',
+          '【警訊題 ※】會自己解開釦子、脫掉衣服嗎？',
+          '【警訊題 ※】（滿 3 歲）能正確指認至少 1 種顏色／（滿 4 歲）能正確說出至少 1 種顏色嗎？',
+          '【警訊題 ※】能用完整句子（3–4 個單詞短句）與人一問一答持續對話且切題嗎？',
+          '【發展】會畫圓形、自己上廁所尿尿、正確使用「你／我／他」、說出／指認 2 種物品用途、與同儕輪流合作遊戲、主要照顧者都聽得懂說話、留意是否常情緒不穩易生氣'
+        ],
+        guidance: [
+          '7+2 新制將原本「3～未滿 7 歲補助 1 次」拆分為「3–5 歲」與「5–未滿 7 歲」各補助 1 次！',
+          '加強身高、體重及 BMI 體位監測，預防過重或肥胖；每半年定期看牙醫塗氟',
+          '重視視力與眼位追蹤、聽力評估，每日看螢幕不超過 1 小時，並落實居家與外出安全'
+        ]
+      },
+      {
+        id: 'ck9', num: 9, stage: '學齡前期 (+1 新制)', ageLabel: '5 歲 ～ 未滿 7 歲',
+        startDate: '2030-10-04', endDate: '2032-10-03', isNewRuleSplit: true,
+        pairVaccine: '7+2 新制新增補助！可搭配 119/10/04 滿 5 歲四合一＋MMR 第 2 劑入國小前檢查。',
+        status: 'pending', actualDate: '', clinic: '', height: '', weight: '', head: '', notes: '',
+        prepItems: [
+          '【特別提醒】每年應做 1–2 次「散瞳屈光度數檢查」＋ 監測 BMI（過輕／正常／過重／肥胖）',
+          '【警訊題 ※】單腳站立至少 5 秒、1 腳 1 階獨自上下樓梯不扶欄杆、會用剪刀剪紙嗎？',
+          '【警訊題 ※】玩家家酒會多元角色扮演、說話能一問一答聊天嗎？',
+          '【警訊題 ※】能說出 4 個顏色（紅黃綠藍）並模仿畫出 3 個圖形（＋、□、△、◇）嗎？',
+          '【情緒與專注】留意是否常情緒不穩、容易打斷別人或注意力短暫分心；能否遵循連續 3 步驟指令、用完整句子說故事'
+        ],
+        guidance: [
+          '含氟 1,000ppm 牙膏增量為「豌豆大小」；每 3–6 個月看牙醫，恆牙第一大臼齒長出後可接受窩溝封填',
+          '避免兒童房放電視與家中屯放零食，預防肥胖',
+          '遠離打火機火源、6 歲以下不可獨處，使用符合身高體重安全座椅'
+        ]
+      }
+    ];
+
+    let state = loadState();
+    let currentTab = 'timeline';
+    let statusFilter = 'all';
+    let typeFilter = 'all';
+    let searchQuery = '';
+    const todayStr = formatLocalYMD(new Date());
+    let expandedCheckups = { ck5: true };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.vaccines)) {
+            const mergedCheckups = DEFAULT_CHECKUPS.map(def => {
+              const saved = Array.isArray(parsed.checkups) ? parsed.checkups.find(c => c.id === def.id) : null;
+              return saved ? { ...def, status: saved.status, actualDate: saved.actualDate, clinic: saved.clinic, height: saved.height, weight: saved.weight, head: saved.head, notes: saved.notes } : { ...def };
+            });
+            return {
+              profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) },
+              checklist: parsed.checklist || DEFAULT_CHECKLIST.map(c => ({ ...c })),
+              vaccines: parsed.vaccines,
+              checkups: mergedCheckups
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        profile: { ...DEFAULT_PROFILE },
+        checklist: DEFAULT_CHECKLIST.map(c => ({ ...c })),
+        vaccines: DEFAULT_VACCINES.map(v => ({ ...v })),
+        checkups: DEFAULT_CHECKUPS.map(c => ({ ...c }))
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function parseYMD(str) {
+      if (!str) return null;
+      const parts = str.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatLocalYMD(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function toROC(ymd) {
+      const d = parseYMD(ymd);
+      if (!d) return '';
+      return `民國 ${d.getFullYear() - 1911}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function toDualDate(ymd) {
+      if (!ymd) return '未排定';
+      return `${ymd.replace(/-/g, '/')}（${toROC(ymd)}）`;
+    }
+
+    function diffDays(targetYMD, baseYMD) {
+      const a = parseYMD(targetYMD);
+      const b = parseYMD(baseYMD);
+      if (!a || !b) return null;
+      return Math.round((a.getTime() - b.getTime()) / 86400000);
+    }
+
+    function calcAgeText(dobStr, refStr) {
+      const dob = parseYMD(dobStr);
+      const ref = parseYMD(refStr);
+      if (!dob || !ref || ref < dob) return '尚未出生';
+      let years = ref.getFullYear() - dob.getFullYear();
+      let months = ref.getMonth() - dob.getMonth();
+      let days = ref.getDate() - dob.getDate();
+      if (days < 0) {
+        days += new Date(ref.getFullYear(), ref.getMonth(), 0).getDate();
+        months -= 1;
+      }
+      if (months < 0) { months += 12; years -= 1; }
+      const totalMonths = years * 12 + months;
+      if (years === 0) return `滿 ${months} 個月 ${days} 天`;
+      return `${years} 歲 ${months} 個月 ${days} 天（約 ${totalMonths} 個月）`;
+    }
+
+    function isOverdue(v) {
+      if (v.status !== 'pending' || !v.scheduledDate) return false;
+      const diff = diffDays(v.scheduledDate, todayStr);
+      return diff !== null && diff < 0;
+    }
+
+    function getCheckupPhase(ck) {
+      if (ck.status === 'done') return 'done';
+      const toStart = diffDays(ck.startDate, todayStr);
+      const toEnd = diffDays(ck.endDate, todayStr);
+      if (toStart <= 0 && toEnd >= 0) return 'active';
+      if (toEnd < 0) return 'expired';
+      return 'future';
+    }
+
+    function getMatchingCheckupForDate(dateStr) {
+      return state.checkups.find(ck => ck.status !== 'done' && dateStr >= ck.startDate && dateStr <= ck.endDate);
+    }
+
+    function getNextVisitDate() {
+      const future = state.vaccines
+        .filter(v => v.status === 'pending' && v.scheduledDate && diffDays(v.scheduledDate, todayStr) >= 0)
+        .sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate));
+      return future.length ? future[0].scheduledDate : null;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderMissedHero();
+      renderHandbookBanner();
+      renderUpcomingVisits();
+      renderChecklist();
+      renderActiveTab();
+    }
+
+    function renderHeader() {
+      const p = state.profile;
+      document.getElementById('baby-title').textContent = `${p.babyName} 疫苗與兒童健檢提醒手冊`;
+      document.getElementById('baby-age-badge').textContent = `目前年齡：${calcAgeText(p.dob, todayStr)}`;
+      document.getElementById('baby-meta').innerHTML = `
+        <span>🎂 出生日期：${toDualDate(p.dob)}</span>
+        <span>${p.handbookClaimed ? '📘 已領取《兒童預防保健加值手冊》' : '📙 持有舊版手冊（尚未領取加值手冊）'}</span>
+      `;
+
+      const total = state.vaccines.filter(v => v.status !== 'exempt').length;
+      const done = state.vaccines.filter(v => v.status === 'done').length;
+      const overdue = state.vaccines.filter(isOverdue);
+      const activeCk = state.checkups.find(ck => getCheckupPhase(ck) === 'active');
+      const ckDone = state.checkups.filter(ck => ck.status === 'done').length;
+      const futureSelfCost = state.vaccines
+        .filter(v => v.status === 'pending' && v.type === 'self' && Number(v.cost) > 0)
+        .reduce((acc, v) => acc + Number(v.cost), 0);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="kpi-card kpi-mint">
+          <div class="kpi-label" style="color:#347A5F;"><span>已完成疫苗</span><span style="font-weight:800;">${pct}%</span></div>
+          <div class="kpi-value tabular" style="color:#225C46;">${done} <span class="kpi-unit" style="color:#4F8972;">/ ${total} 劑</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+
+        <div class="kpi-card ${overdue.length ? 'kpi-danger' : 'kpi-neutral'}">
+          <div class="kpi-label" style="color:${overdue.length ? '#C82843' : '#8B766F'};">${overdue.length ? '🚨 漏打待補種' : '漏打待補種'}</div>
+          <div class="kpi-value tabular" style="color:${overdue.length ? '#BE123C' : '#4A3B36'};">${overdue.length} <span class="kpi-unit" style="color:#9F5C6A;">劑</span></div>
+          <div class="kpi-sub" style="color:${overdue.length ? '#B4324B' : '#8B766F'};font-weight:${overdue.length ? '600' : '400'};">${overdue.length ? '請優先安排補打！' : '目前無漏打項目 👍'}</div>
+        </div>
+
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-label" style="color:#B46218;">🩺 兒童健檢 7+2（第5–9次）</div>
+          <div class="kpi-value tabular" style="color:#944A0B;">${ckDone} <span class="kpi-unit" style="color:#B97B44;">/ ${state.checkups.length} 次完成</span></div>
+          <div class="kpi-sub" style="color:#A3642C;">${activeCk ? `現正適齡：第 ${activeCk.num} 次（${activeCk.ageLabel}）` : '依年齡定期追蹤'}</div>
+        </div>
+
+        <div class="kpi-card kpi-lavender">
+          <div class="kpi-label" style="color:#64509F;">💳 未來自費預算</div>
+          <div class="kpi-value tabular" style="color:#4C3985;">NT$ ${futureSelfCost.toLocaleString()}</div>
+          <div class="kpi-sub" style="color:#7C6CAE;">腦膜炎 6,500＋腸病毒 4,300＋水痘 2,600</div>
+        </div>
+      `;
+    }
+
+    function renderMissedHero() {
+      const overdueItems = state.vaccines.filter(isOverdue).sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate));
+      const el = document.getElementById('missed-container');
+      if (!overdueItems.length) { el.classList.add('hidden'); return; }
+
+      const nextDate = getNextVisitDate();
+      el.classList.remove('hidden');
+      el.innerHTML = `
+        <div class="missed-hero">
+          <div class="missed-header">
+            <div class="missed-title">
+              <span class="pulse-wrap"><span class="pulse-ring"></span><span class="pulse-core"></span></span>
+              <span>🚨 重要提醒：有 ${overdueItems.length} 劑疫苗漏打，建議盡快安排補打！</span>
+            </div>
+            <span class="pill pill-danger-solid">優先處理</span>
+          </div>
+          ${overdueItems.map(v => {
+            const daysAgo = Math.abs(diffDays(v.scheduledDate, todayStr));
+            const nextDateLabel = nextDate ? nextDate.slice(5).replace('-', '/') : '';
+            return `
+              <div class="missed-item">
+                <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+                  <div class="v-badges">
+                    <span class="pill pill-rose">已逾期 ${daysAgo} 天</span>
+                    <span class="pill ${v.type === 'public' ? 'pill-pink' : 'pill-lavender'}">${v.type === 'public' ? '公費疫苗' : '自費疫苗'}</span>
+                    <span style="font-size:12px;color:#8C6D73;font-weight:600;">${escapeHtml(v.ageStage)}</span>
+                  </div>
+                  <div style="font-size:16px;font-weight:800;color:#4A3B36;">
+                    ${escapeHtml(v.name)} <span style="color:#BE123C;">・${escapeHtml(v.dose)}</span>
+                  </div>
+                  <div style="font-size:12px;color:#7E6368;">
+                    原預約日期：<strong style="color:#9F1239;">${toDualDate(v.scheduledDate)}</strong>
+                    ${v.clinic ? ` ｜ 慣用診所：<strong>${escapeHtml(v.clinic)}</strong>` : ''}
+                  </div>
+                  ${v.notes ? `<div class="missed-note-box">💡 ${escapeHtml(v.notes)}</div>` : ''}
+                </div>
+                <div class="missed-item-actions">
+                  <button type="button" onclick="quickComplete('${v.id}')" class="btn btn-mint">✓ 已補打・立即打卡</button>
+                  ${nextDate ? `<button type="button" onclick="rescheduleToNext('${v.id}', '${nextDate}')" class="btn btn-danger">📅 併入 ${nextDateLabel} 回診補打</button>` : ''}
+                  <button type="button" onclick="openEditModal('${v.id}')" class="btn btn-rose-soft">修改日期／編輯</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderHandbookBanner() {
+      const el = document.getElementById('handbook-banner');
+      const activeCk = state.checkups.find(ck => getCheckupPhase(ck) === 'active');
+
+      if (!state.profile.handbookClaimed) {
+        el.innerHTML = `
+          <div class="handbook-hero">
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+              <div class="v-badges">
+                <span class="pill pill-amber-solid">📘 特別提醒・115/7/1 新制 7+2</span>
+                <span style="font-size:12px;font-weight:800;color:#9C520C;">持有舊版手冊・記得領取《兒童預防保健服務加值手冊》！</span>
+              </div>
+              <p style="font-size:13px;color:#6B4616;line-height:1.6;">
+                國健署自 <strong>115 年 7 月 1 日起</strong>將兒童免費健檢由 7 次增加為 <strong>9 次（7+2 新制）</strong>。因為寶寶持有舊版兒童健康手冊，<strong>下次帶寶寶去兒科／家醫科做健檢時，務必向診所免費領取《兒童預防保健服務加值手冊》</strong>，以後健檢請將「舊版手冊＋健保卡＋加值手冊」一起帶去！
+              </p>
+              ${activeCk ? `
+                <div style="font-size:12px;font-weight:600;color:#8F4A08;background:rgba(255,255,255,0.8);padding:7px 12px;border-radius:12px;border:1px solid #F5CE8E;align-self:flex-start;">
+                  🩺 寶寶目前正處於 <strong>第 ${activeCk.num} 次免費健檢期（${activeCk.ageLabel}，至 ${toDualDate(activeCk.endDate)} 止）</strong>，可趁下次打疫苗一併安排！
+                </div>
+              ` : ''}
+            </div>
+            <div class="missed-item-actions">
+              <button type="button" onclick="toggleHandbookClaimed()" class="btn btn-amber">✓ 我已領取加值手冊</button>
+              <button type="button" onclick="switchTab('checkups')" class="btn btn-amber-soft">查看 7+2 健檢與自檢題 →</button>
+            </div>
+          </div>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="handbook-claimed">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span class="pill pill-mint-solid">✓ 已領取加值手冊</span>
+              <span>每次兒童健檢請記得攜帶<strong>「舊版兒童健康手冊 ＋ 健保卡 ＋ 加值手冊」</strong>。${activeCk ? `目前適齡：<strong>第 ${activeCk.num} 次健檢（${activeCk.ageLabel}）</strong>` : ''}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" onclick="switchTab('checkups')" class="btn btn-sm btn-mint-soft">查看健檢 7+2</button>
+              <button type="button" onclick="toggleHandbookClaimed()" style="color:#5C8A77;font-size:12px;text-decoration:underline;">改回未領取</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderUpcomingVisits() {
+      const overdueItems = state.vaccines.filter(isOverdue);
+      const upcoming = state.vaccines
+        .filter(v => v.status === 'pending' && v.scheduledDate && diffDays(v.scheduledDate, todayStr) >= 0)
+        .sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate));
+
+      const groupedMap = new Map();
+      upcoming.forEach(v => {
+        if (!groupedMap.has(v.scheduledDate)) groupedMap.set(v.scheduledDate, []);
+        groupedMap.get(v.scheduledDate).push(v);
+      });
+      const visitGroups = Array.from(groupedMap.entries()).slice(0, 4);
+      document.getElementById('upcoming-count-pill').textContent = `未來共 ${upcoming.length} 劑待施打`;
+
+      const container = document.getElementById('upcoming-visits');
+      if (!visitGroups.length) {
+        container.innerHTML = `<div style="padding:20px;border-radius:16px;background:#FFF9F4;font-size:12px;color:#8C766F;text-align:center;">目前所有已排程疫苗皆已完成！</div>`;
+        return;
+      }
+
+      container.innerHTML = visitGroups.map(([dateStr, items], idx) => {
+        const d = diffDays(dateStr, todayStr);
+        const isSoon = d <= 14;
+        const pillCls = isSoon ? 'pill-rose' : (d <= 45 ? 'pill-amber' : 'pill-sky');
+        const countdownText = d === 0 ? '就是今天！' : (d <= 60 ? `倒數 ${d} 天` : `約 ${Math.round(d / 30)} 個月後（${d} 天）`);
+        const clinics = [...new Set(items.map(i => i.clinic).filter(Boolean))];
+        const estCost = items.reduce((s, i) => s + (Number(i.cost) || 0), 0);
+        const matchCk = getMatchingCheckupForDate(dateStr);
+
+        return `
+          <div class="visit-card ${idx === 0 && isSoon ? 'soon' : ''}">
+            <div class="visit-head">
+              <div class="v-badges">
+                <span class="visit-date tabular">${toDualDate(dateStr)}</span>
+                <span class="pill ${pillCls}">${countdownText}</span>
+                <span style="font-size:12px;color:#8C7770;">${escapeHtml(items[0].ageStage)}</span>
+              </div>
+              ${matchCk ? `<button type="button" onclick="switchTab('checkups')" class="pill pill-sky" style="cursor:pointer;">🩺 可同步做第 ${matchCk.num} 次健檢</button>` : ''}
+            </div>
+
+            ${idx === 0 && overdueItems.length > 0 ? `
+              <div class="visit-missed-hint">
+                🚨 這趟回診記得詢問醫師補打：<strong>${overdueItems.map(o => `${escapeHtml(o.name)} ${escapeHtml(o.dose)}`).join('、')}</strong>
+              </div>
+            ` : ''}
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${items.map(item => `
+                <div class="visit-row">
+                  <div style="min-width:0;">
+                    <div class="v-badges">
+                      <span class="pill ${item.type === 'public' ? 'pill-pink' : 'pill-lavender'}">${item.type === 'public' ? '公費' : '自費'}</span>
+                      <span style="font-weight:800;font-size:13px;color:#4A3B36;">${escapeHtml(item.name)}</span>
+                      <span style="font-size:12px;color:#88746D;">${escapeHtml(item.dose)}</span>
+                      ${item.cost ? `<span class="pill pill-amber">NT$ ${Number(item.cost).toLocaleString()}</span>` : ''}
+                    </div>
+                    ${item.notes ? `<div style="font-size:12px;color:#88746D;margin-top:3px;">${escapeHtml(item.notes)}</div>` : ''}
+                  </div>
+                  <div class="v-actions">
+                    <button type="button" onclick="quickComplete('${item.id}')" class="btn btn-sm btn-mint-soft">打卡完成</button>
+                    <button type="button" onclick="openEditModal('${item.id}')" class="btn btn-sm btn-white">編輯</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            ${(clinics.length || estCost > 0) ? `
+              <div class="visit-meta">
+                ${clinics.length ? `<span>🏥 慣用／建議診所：<strong style="color:#4A3B36;">${escapeHtml(clinics.join('、'))}</strong></span>` : ''}
+                ${estCost > 0 ? `<span>💰 本趟預估自費：<strong style="color:#B35D12;">NT$ ${estCost.toLocaleString()}</strong></span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChecklist() {
+      document.getElementById('checklist-items').innerHTML = state.checklist.map(item => `
+        <label class="check-label">
+          <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklist('${item.id}')" />
+          <span class="${item.checked ? 'check-done' : ''}">${escapeHtml(item.text)}</span>
+        </label>
+      `).join('');
+    }
+
+    window.switchTab = function(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('[role="tab"]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tabName)));
+      renderActiveTab();
+      document.querySelector('[role="tablist"]').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    function renderActiveTab() {
+      document.getElementById('panel-timeline').classList.toggle('hidden', currentTab !== 'timeline');
+      document.getElementById('panel-checkups').classList.toggle('hidden', currentTab !== 'checkups');
+      document.getElementById('panel-yearly').classList.toggle('hidden', currentTab !== 'yearly');
+      document.getElementById('panel-clinics').classList.toggle('hidden', currentTab !== 'clinics');
+      document.getElementById('timeline-search-wrap').classList.toggle('hidden', currentTab !== 'timeline');
+
+      const fb = document.getElementById('filter-bar');
+      if (currentTab !== 'timeline') {
+        fb.classList.remove('desktop-show', 'open');
+      } else {
+        fb.classList.add('desktop-show');
+      }
+
+      if (currentTab === 'timeline') renderTimeline();
+      if (currentTab === 'checkups') renderCheckups();
+      if (currentTab === 'yearly') renderYearly();
+      if (currentTab === 'clinics') renderClinics();
+    }
+
+    function renderCheckups() {
+      document.getElementById('panel-checkups').innerHTML = `
+        <div class="ck-intro">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="font-weight:800;font-size:14px;color:#4A3B36;">✨ 115 年 7 月 1 日起「兒童預防保健服務 7+2 新制」重點</div>
+            <span class="pill pill-amber">免費補助 7 次 → 9 次</span>
+          </div>
+          <div class="ck-pillars">
+            <div class="ck-pillar"><strong>① 身體診察</strong>：身高、體重、頭圍、BMI、視力、口腔檢查</div>
+            <div class="ck-pillar"><strong>② 問診項目</strong>：餵食、排便、睡眠與生活照顧狀況</div>
+            <div class="ck-pillar"><strong>③ 發展診察</strong>：動作、語言、互動與生活能力（搭配發展篩檢）</div>
+            <div class="ck-pillar"><strong>④ 衛教指導</strong>：依家長紀錄事項與檢查結果提供個別化指導</div>
+          </div>
+          <div class="ck-old-note">
+            📘 <strong>舊版手冊特別提醒：</strong>因寶寶出生於 115 年 7 月前（持有舊版兒童健康手冊），新制上路後第 1 次健檢務必向特約診所領取<strong>《兒童預防保健服務加值手冊》</strong>並搭配舊版手冊使用！（第 1–4 次為 1 歲前嬰兒期補助；以下列出寶寶接下來的 <strong>第 5～9 次</strong> 完整排程與家長行前檢核題）
+          </div>
+        </div>
+
+        ${state.checkups.map(ck => {
+          const phase = getCheckupPhase(ck);
+          const isOpen = !!expandedCheckups[ck.id];
+          const remainDays = diffDays(ck.endDate, todayStr);
+          let badge = '';
+          if (phase === 'done') badge = `<span class="pill pill-mint">✓ 已完成</span>`;
+          else if (phase === 'active') badge = `<span class="pill pill-amber-solid">✨ 目前適齡期（剩 ${remainDays} 天）</span>`;
+          else if (phase === 'expired') badge = `<span class="pill pill-muted">已過適齡期</span>`;
+          else badge = `<span class="pill pill-sky">約 ${Math.max(1, Math.round(diffDays(ck.startDate, todayStr) / 30))} 個月後開始</span>`;
+
+          return `
+            <div class="ck-card ${phase === 'active' ? 'active' : ''}">
+              <div class="ck-card-top">
+                <div style="display:flex;flex-direction:column;gap:5px;min-width:0;">
+                  <div class="v-badges">
+                    <span class="pill pill-pink">第 ${ck.num} 次</span>
+                    <span style="font-weight:800;font-size:15px;color:#4A3B36;">${escapeHtml(ck.ageLabel)} 兒童預防保健</span>
+                    ${ck.isNewRuleSplit ? `<span class="pill pill-lavender">7+2 新制 +1</span>` : ''}
+                    ${badge}
+                  </div>
+                  <div style="font-size:12px;color:#836F68;">
+                    補助期間：<strong>${toDualDate(ck.startDate)} ～ ${toDualDate(ck.endDate)}</strong>
+                    ${ck.status === 'done' && ck.actualDate ? ` ｜ ✅ 檢查日：<strong>${toDualDate(ck.actualDate)}</strong>` : ''}
+                    ${(ck.height || ck.weight || ck.head) ? ` ｜ 📏 ${ck.height ? '身高 ' + escapeHtml(ck.height) + 'cm ' : ''}${ck.weight ? '體重 ' + escapeHtml(ck.weight) + 'kg ' : ''}${ck.head ? '頭圍 ' + escapeHtml(ck.head) + 'cm' : ''}` : ''}
+                  </div>
+                  <div style="font-size:12px;color:#2B6E8C;font-weight:600;">💡 ${escapeHtml(ck.pairVaccine)}</div>
+                </div>
+                <div class="v-actions" style="flex-wrap:wrap;">
+                  <button type="button" onclick="toggleCheckupDetail('${ck.id}')" class="btn btn-sm btn-peach">${isOpen ? '收合自檢重點 ▲' : '展開家長自檢題 ▼'}</button>
+                  <button type="button" onclick="openCheckupModal('${ck.id}')" class="btn btn-sm ${ck.status === 'done' ? 'btn-white' : 'btn-mint'}">${ck.status === 'done' ? '編輯紀錄' : '✓ 記錄／打卡'}</button>
+                </div>
+              </div>
+
+              ${isOpen ? `
+                <div class="ck-detail">
+                  <div class="ck-box">
+                    <div style="font-weight:800;color:#B8435F;">📝 健檢前家長自檢與發展重點（※ 為發展警訊題）</div>
+                    <ul class="ck-list">
+                      ${ck.prepItems.map(p => `<li class="${p.includes('※') || p.includes('特別提醒') ? 'ck-alert-li' : ''}">• ${escapeHtml(p)}</li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="ck-box">
+                    <div style="font-weight:800;color:#2D755C;">🌿 衛教指導重點（飲食・口腔視力・居家安全）</div>
+                    <ul class="ck-list">
+                      ${ck.guidance.map(g => `<li>• ${escapeHtml(g)}</li>`).join('')}
+                    </ul>
+                    ${ck.notes ? `<div style="margin-top:6px;padding-top:8px;border-top:1px solid #F4E6DE;color:#6B5751;"><strong>家長筆記：</strong>${escapeHtml(ck.notes)}</div>` : ''}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderTimeline() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = state.vaccines.filter(v => {
+        if (typeFilter !== 'all' && v.type !== typeFilter) return false;
+        if (statusFilter === 'overdue' && !isOverdue(v)) return false;
+        if (statusFilter === 'pending' && (v.status !== 'pending' || isOverdue(v))) return false;
+        if (statusFilter === 'done' && v.status !== 'done') return false;
+        if (statusFilter === 'exempt' && v.status !== 'exempt') return false;
+        if (q) {
+          const hay = `${v.name} ${v.dose} ${v.ageStage} ${v.clinic} ${v.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('panel-timeline');
+      if (!filtered.length) {
+        container.innerHTML = `<div style="padding:32px;text-align:center;font-size:12px;color:#9C8881;border:1px dashed #EBDAD1;border-radius:18px;">沒有符合目前篩選條件的疫苗紀錄</div>`;
+        return;
+      }
+
+      const groups = [];
+      const map = new Map();
+      filtered.slice()
+        .sort((a, b) => (a.stageOrder - b.stageOrder) || (a.scheduledDate || '9999').localeCompare(b.scheduledDate || '9999'))
+        .forEach(v => {
+          const key = `${v.stageOrder}__${v.ageStage}`;
+          if (!map.has(key)) { const g = { ageStage: v.ageStage, items: [] }; map.set(key, g); groups.push(g); }
+          map.get(key).items.push(v);
+        });
+
+      container.innerHTML = groups.map(g => {
+        const doneCount = g.items.filter(i => i.status === 'done' || i.status === 'exempt').length;
+        const hasOverdue = g.items.some(isOverdue);
+        const allDone = doneCount === g.items.length;
+        const headCls = hasOverdue ? 'overdue' : (allDone ? 'done' : '');
+        const dotColor = hasOverdue ? '#E11D48' : (allDone ? '#4BB58B' : '#EE7B94');
+        return `
+          <div class="stage-box ${hasOverdue ? 'has-overdue' : ''}">
+            <div class="stage-head ${headCls}">
+              <div class="v-badges">
+                <span class="stage-dot" style="background:${dotColor};"></span>
+                <span style="font-weight:800;font-size:13px;color:#4A3B36;">${escapeHtml(g.ageStage)}</span>
+                ${hasOverdue ? `<span class="pill pill-danger-solid">含漏打項目</span>` : ''}
+              </div>
+              <span style="font-size:12px;color:#836F68;">${doneCount} / ${g.items.length} 完成</span>
+            </div>
+            <div class="stage-rows">${g.items.map(v => renderVaccineRow(v)).join('')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderVaccineRow(v) {
+      const overdue = isOverdue(v);
+      let statusBadge = '';
+      if (v.status === 'done') statusBadge = `<span class="pill pill-mint">✓ 已完成</span>`;
+      else if (v.status === 'exempt') statusBadge = `<span class="pill pill-muted">免打</span>`;
+      else if (overdue) statusBadge = `<span class="pill pill-danger-solid">🚨 漏打逾期 ${Math.abs(diffDays(v.scheduledDate, todayStr))} 天</span>`;
+      else {
+        const d = diffDays(v.scheduledDate, todayStr);
+        const label = d === null ? '待排程' : (d === 0 ? '今天施打' : (d <= 30 ? `倒數 ${d} 天` : '待施打'));
+        statusBadge = `<span class="pill ${d !== null && d <= 30 ? 'pill-amber' : 'pill-sky'}">${label}</span>`;
+      }
+
+      return `
+        <div class="v-row ${overdue ? 'overdue' : ''}">
+          <div class="v-info">
+            <div class="v-badges">
+              ${statusBadge}
+              <span class="pill ${v.type === 'public' ? 'pill-pink' : 'pill-lavender'}">${v.type === 'public' ? '公費' : '自費'}</span>
+              <span class="v-name ${v.status === 'exempt' ? 'exempt' : ''}">${escapeHtml(v.name)}</span>
+              <span style="font-size:12px;color:#88746D;">${escapeHtml(v.dose)}</span>
+              ${v.cost ? `<span class="pill pill-amber">NT$ ${Number(v.cost).toLocaleString()}</span>` : ''}
+            </div>
+            <div class="v-meta">
+              ${v.status === 'done'
+                ? `<span style="color:#3C5C4E;font-weight:600;">💉 接種日：${toDualDate(v.actualDate)}</span>`
+                : `<span>📅 預約／建議：${toDualDate(v.scheduledDate)}</span>`
+              }
+              ${v.clinic ? `<span>🏥 ${escapeHtml(v.clinic)}</span>` : ''}
+            </div>
+            ${v.notes ? `<div class="v-notes ${overdue ? 'overdue' : ''}">${escapeHtml(v.notes)}</div>` : ''}
+          </div>
+          <div class="v-actions">
+            ${v.status === 'pending' ? `<button type="button" onclick="quickComplete('${v.id}')" class="btn btn-sm btn-mint-soft">打卡完成</button>` : ''}
+            <button type="button" onclick="openEditModal('${v.id}')" class="btn btn-sm btn-white">編輯</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderYearly() {
+      const byYear = new Map();
+      state.vaccines.forEach(v => {
+        const refDate = v.actualDate || v.scheduledDate;
+        const year = refDate ? refDate.slice(0, 4) : '未定年份';
+        if (!byYear.has(year)) byYear.set(year, []);
+        byYear.get(year).push({ kind: 'vaccine', date: refDate || '', item: v });
+      });
+      state.checkups.forEach(ck => {
+        const refDate = ck.actualDate || ck.startDate;
+        const year = refDate ? refDate.slice(0, 4) : '未定年份';
+        if (!byYear.has(year)) byYear.set(year, []);
+        byYear.get(year).push({ kind: 'checkup', date: refDate || '', item: ck });
+      });
+
+      const years = Array.from(byYear.keys()).sort();
+      const currentYear = todayStr.slice(0, 4);
+
+      document.getElementById('panel-yearly').innerHTML = `
+        <div class="two-col-grid">
+          ${years.map(y => {
+            const roc = /^\d{4}$/.test(y) ? `民國 ${Number(y) - 1911} 年` : '';
+            const entries = byYear.get(y).slice().sort((a, b) => a.date.localeCompare(b.date));
+            const isNow = y === currentYear;
+            return `
+              <div class="year-card ${isNow ? 'now' : ''}">
+                <div class="year-head">
+                  <div class="v-badges">
+                    <span class="tabular" style="font-weight:800;font-size:16px;color:#4A3B36;">${y} 年</span>
+                    ${roc ? `<span style="font-size:12px;color:#8C7770;">(${roc})</span>` : ''}
+                    ${isNow ? `<span class="pill pill-primary-solid">今年</span>` : ''}
+                  </div>
+                  <span style="font-size:12px;color:#8C7770;">共 ${entries.length} 項</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  ${entries.map(e => {
+                    const mmdd = e.date ? `${e.date.slice(5, 7)}/${e.date.slice(8, 10)}` : '--/--';
+                    if (e.kind === 'checkup') {
+                      const ck = e.item;
+                      return `
+                        <button type="button" onclick="openCheckupModal('${ck.id}')" class="year-entry ck">
+                          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                            <span>${ck.status === 'done' ? '✅' : '🩺'}</span>
+                            <span class="tabular" style="color:#4E839E;flex-shrink:0;">${mmdd}</span>
+                            <span class="truncate" style="font-weight:700;color:#245A75;">第 ${ck.num} 次兒童健檢（${escapeHtml(ck.ageLabel)}）</span>
+                          </div>
+                          <span style="color:#4E839E;flex-shrink:0;">7+2</span>
+                        </button>
+                      `;
+                    }
+                    const v = e.item;
+                    const over = isOverdue(v);
+                    const icon = v.status === 'done' ? '✅' : (v.status === 'exempt' ? '➖' : (over ? '🚨' : '⏳'));
+                    return `
+                      <button type="button" onclick="openEditModal('${v.id}')" class="year-entry ${over ? 'overdue' : ''}">
+                        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                          <span>${icon}</span>
+                          <span class="tabular" style="color:#96827B;flex-shrink:0;">${mmdd}</span>
+                          <span class="truncate" style="font-weight:700;${v.status === 'exempt' ? 'text-decoration:line-through;color:#A6928B;' : (over ? 'color:#BE123C;' : 'color:#4A3B36;')}">${escapeHtml(v.name)}</span>
+                        </div>
+                        <span style="color:#8C7770;flex-shrink:0;">${escapeHtml(v.dose)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderClinics() {
+      const clinicMap = new Map();
+      state.vaccines.forEach(v => {
+        if (!v.clinic || v.clinic === '不用注射') return;
+        if (!clinicMap.has(v.clinic)) clinicMap.set(v.clinic, []);
+        clinicMap.get(v.clinic).push(v);
+      });
+
+      const selfPaid = state.vaccines.filter(v => v.type === 'self').sort((a, b) => (a.scheduledDate || '9999').localeCompare(b.scheduledDate || '9999'));
+      const paidTotal = selfPaid.filter(v => v.status === 'done' && v.cost).reduce((s, v) => s + Number(v.cost), 0);
+      const upcomingTotal = selfPaid.filter(v => v.status === 'pending' && v.cost).reduce((s, v) => s + Number(v.cost), 0);
+
+      document.getElementById('panel-clinics').innerHTML = `
+        <div class="two-col-grid">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <h3 style="font-size:14px;font-weight:800;color:#4A3B36;">🏥 曾就診／慣用醫療院所</h3>
+            ${Array.from(clinicMap.entries()).map(([clinic, items]) => {
+              const doneItems = items.filter(i => i.status === 'done');
+              const pendingItems = items.filter(i => i.status === 'pending');
+              return `
+                <div class="clinic-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-weight:800;font-size:14px;color:#4A3B36;">${escapeHtml(clinic)}</span>
+                    <span style="font-size:12px;color:#8C7770;">已打 ${doneItems.length} 劑${pendingItems.length ? ` · 待打 ${pendingItems.length} 劑` : ''}</span>
+                  </div>
+                  <div class="clinic-chips">
+                    ${items.map(i => `
+                      <button type="button" onclick="openEditModal('${i.id}')" class="clinic-chip ${isOverdue(i) ? 'overdue' : ''}">
+                        ${i.status === 'done' ? '✓' : (isOverdue(i) ? '🚨' : '⏳')} ${escapeHtml(i.name.split('（')[0].split(' (')[0])} ${escapeHtml(i.dose)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+              <h3 style="font-size:14px;font-weight:800;color:#4A3B36;">💳 自費疫苗清單與費用明細</h3>
+              <span style="font-size:12px;font-weight:700;color:#64509F;">已付 NT$ ${paidTotal.toLocaleString()}｜未來預估 NT$ ${upcomingTotal.toLocaleString()}</span>
+            </div>
+            <div class="self-list">
+              ${selfPaid.map(v => `
+                <div class="self-row">
+                  <div style="min-width:0;">
+                    <div class="truncate" style="font-weight:800;${v.status === 'exempt' ? 'text-decoration:line-through;color:#A39089;' : 'color:#4A3B36;'}">${escapeHtml(v.name)} <span style="font-weight:400;color:#8C7770;">· ${escapeHtml(v.dose)}</span></div>
+                    <div style="color:#8C7770;margin-top:2px;">
+                      ${v.status === 'done' ? `已打 ${toDualDate(v.actualDate)}` : (v.status === 'exempt' ? '已確認免打' : `預約 ${toDualDate(v.scheduledDate)}`)}
+                      ${v.clinic ? ` · ${escapeHtml(v.clinic)}` : ''}
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                    <span class="tabular" style="font-weight:800;color:${v.cost ? '#B35D12' : '#AE9A93'};">${v.cost ? `NT$ ${Number(v.cost).toLocaleString()}` : (v.status === 'exempt' ? '免打' : '未填金額')}</span>
+                    <button type="button" onclick="openEditModal('${v.id}')" class="btn btn-sm btn-white">編輯</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Actions
+    window.quickComplete = function(id) {
+      const item = state.vaccines.find(v => v.id === id);
+      if (!item) return;
+      item.status = 'done';
+      item.actualDate = todayStr;
+      saveState();
+      renderAll();
+      showToast(`已打卡完成：${item.name}（${item.dose}）`);
+    };
+
+    window.rescheduleToNext = function(id, targetDate) {
+      const item = state.vaccines.find(v => v.id === id);
+      if (!item) return;
+      item.scheduledDate = targetDate;
+      item.notes = `已改約併入 ${toDualDate(targetDate)} 回診補打（原預約 115/11/06 漏打）`;
+      saveState();
+      renderAll();
+      showToast(`已將「${item.name}」併入 ${targetDate.replace(/-/g, '/')} 回診排程！`);
+    };
+
+    window.toggleHandbookClaimed = function() {
+      state.profile.handbookClaimed = !state.profile.handbookClaimed;
+      const c0 = state.checklist.find(c => c.id === 'c0');
+      if (c0) c0.checked = state.profile.handbookClaimed;
+      saveState();
+      renderAll();
+      showToast(state.profile.handbookClaimed ? '已標記領取《兒童預防保健服務加值手冊》！' : '已改回尚未領取加值手冊');
+    };
+
+    window.toggleChecklist = function(id) {
+      const item = state.checklist.find(c => c.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      if (id === 'c0') state.profile.handbookClaimed = item.checked;
+      saveState();
+      renderAll();
+    };
+
+    window.toggleCheckupDetail = function(id) {
+      expandedCheckups[id] = !expandedCheckups[id];
+      renderCheckups();
+    };
+
+    // Vaccine Modal
+    const modal = document.getElementById('vaccine-modal');
+    function updateModalROCHints() {
+      const s = document.getElementById('f-scheduled').value;
+      const a = document.getElementById('f-actual').value;
+      document.getElementById('f-scheduled-roc').textContent = s ? toROC(s) : '';
+      document.getElementById('f-actual-roc').textContent = a ? toROC(a) : '';
+    }
+
+    window.openEditModal = function(id) {
+      const v = state.vaccines.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('modal-title').textContent = '編輯疫苗紀錄';
+      document.getElementById('f-id').value = v.id;
+      document.getElementById('f-name').value = v.name;
+      document.getElementById('f-dose').value = v.dose;
+      document.getElementById('f-age').value = v.ageStage;
+      document.getElementById('f-type').value = v.type;
+      document.getElementById('f-status').value = v.status;
+      document.getElementById('f-scheduled').value = v.scheduledDate || '';
+      document.getElementById('f-actual').value = v.actualDate || '';
+      document.getElementById('f-clinic').value = v.clinic || '';
+      document.getElementById('f-cost').value = v.cost || '';
+      document.getElementById('f-notes').value = v.notes || '';
+      document.getElementById('btn-delete-item').classList.remove('hidden');
+      updateModalROCHints();
+      modal.classList.remove('hidden');
+    };
+
+    document.getElementById('btn-add-vaccine').addEventListener('click', () => {
+      document.getElementById('modal-title').textContent = '新增疫苗項目';
+      document.getElementById('f-id').value = '';
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-dose').value = '第1劑';
+      document.getElementById('f-age').value = '自訂排程';
+      document.getElementById('f-type').value = 'self';
+      document.getElementById('f-status').value = 'pending';
+      document.getElementById('f-scheduled').value = todayStr;
+      document.getElementById('f-actual').value = '';
+      document.getElementById('f-clinic').value = '';
+      document.getElementById('f-cost').value = '';
+      document.getElementById('f-notes').value = '';
+      document.getElementById('btn-delete-item').classList.add('hidden');
+      updateModalROCHints();
+      modal.classList.remove('hidden');
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('f-scheduled').addEventListener('change', updateModalROCHints);
+    document.getElementById('f-actual').addEventListener('change', () => {
+      if (document.getElementById('f-actual').value) document.getElementById('f-status').value = 'done';
+      updateModalROCHints();
+    });
+    document.getElementById('btn-set-today').addEventListener('click', () => {
+      document.getElementById('f-actual').value = todayStr;
+      document.getElementById('f-status').value = 'done';
+      updateModalROCHints();
+    });
+
+    document.querySelectorAll('[data-quick-clinic]').forEach(btn => {
+      btn.addEventListener('click', () => { document.getElementById('f-clinic').value = btn.dataset.quickClinic; });
+    });
+
+    document.getElementById('btn-delete-item').addEventListener('click', () => {
+      const id = document.getElementById('f-id').value;
+      state.vaccines = state.vaccines.filter(v => v.id !== id);
+      saveState();
+      modal.classList.add('hidden');
+      renderAll();
+      showToast('已刪除該筆疫苗紀錄');
+    });
+
+    document.getElementById('vaccine-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('f-id').value;
+      const costVal = document.getElementById('f-cost').value;
+      const payload = {
+        name: document.getElementById('f-name').value.trim(),
+        dose: document.getElementById('f-dose').value.trim(),
+        ageStage: document.getElementById('f-age').value.trim() || '自訂排程',
+        type: document.getElementById('f-type').value,
+        status: document.getElementById('f-status').value,
+        scheduledDate: document.getElementById('f-scheduled').value,
+        actualDate: document.getElementById('f-actual').value,
+        clinic: document.getElementById('f-clinic').value.trim(),
+        cost: costVal ? Number(costVal) : null,
+        notes: document.getElementById('f-notes').value.trim()
+      };
+      if (payload.status === 'done' && !payload.actualDate) payload.actualDate = todayStr;
+
+      if (id) {
+        const idx = state.vaccines.findIndex(v => v.id === id);
+        if (idx !== -1) state.vaccines[idx] = { ...state.vaccines[idx], ...payload };
+        showToast(`已更新：${payload.name}`);
+      } else {
+        state.vaccines.push({ id: 'custom_' + Date.now(), stageOrder: 99, ...payload });
+        showToast(`已新增：${payload.name}`);
+      }
+      saveState();
+      modal.classList.add('hidden');
+      renderAll();
+    });
+
+    // Checkup Modal
+    const ckModal = document.getElementById('checkup-modal');
+    window.openCheckupModal = function(id) {
+      const ck = state.checkups.find(c => c.id === id);
+      if (!ck) return;
+      document.getElementById('cm-title').textContent = `第 ${ck.num} 次兒童健檢（${ck.ageLabel}）`;
+      document.getElementById('cm-id').value = ck.id;
+      document.getElementById('cm-status').value = ck.status;
+      document.getElementById('cm-date').value = ck.actualDate || todayStr;
+      document.getElementById('cm-height').value = ck.height || '';
+      document.getElementById('cm-weight').value = ck.weight || '';
+      document.getElementById('cm-head').value = ck.head || '';
+      document.getElementById('cm-clinic').value = ck.clinic || '';
+      document.getElementById('cm-notes').value = ck.notes || '';
+      ckModal.classList.remove('hidden');
+    };
+    document.getElementById('cm-close').addEventListener('click', () => ckModal.classList.add('hidden'));
+    document.getElementById('cm-cancel').addEventListener('click', () => ckModal.classList.add('hidden'));
+    document.getElementById('checkup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('cm-id').value;
+      const ck = state.checkups.find(c => c.id === id);
+      if (!ck) return;
+      ck.status = document.getElementById('cm-status').value;
+      ck.actualDate = ck.status === 'done' ? (document.getElementById('cm-date').value || todayStr) : '';
+      ck.height = document.getElementById('cm-height').value.trim();
+      ck.weight = document.getElementById('cm-weight').value.trim();
+      ck.head = document.getElementById('cm-head').value.trim();
+      ck.clinic = document.getElementById('cm-clinic').value.trim();
+      ck.notes = document.getElementById('cm-notes').value.trim();
+      saveState();
+      ckModal.classList.add('hidden');
+      renderAll();
+      showToast(`已更新第 ${ck.num} 次兒童健檢紀錄`);
+    });
+
+    // Settings Modal
+    const settingsModal = document.getElementById('settings-modal');
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      document.getElementById('s-baby-name').value = state.profile.babyName;
+      document.getElementById('s-baby-dob').value = state.profile.dob;
+      document.getElementById('s-handbook').checked = !!state.profile.handbookClaimed;
+      settingsModal.classList.remove('hidden');
+    });
+    document.getElementById('settings-close').addEventListener('click', () => settingsModal.classList.add('hidden'));
+    document.getElementById('btn-save-profile').addEventListener('click', () => {
+      state.profile.babyName = document.getElementById('s-baby-name').value.trim() || '小寶貝';
+      state.profile.dob = document.getElementById('s-baby-dob').value || DEFAULT_PROFILE.dob;
+      state.profile.handbookClaimed = document.getElementById('s-handbook').checked;
+      const c0 = state.checklist.find(c => c.id === 'c0');
+      if (c0) c0.checked = state.profile.handbookClaimed;
+      saveState();
+      settingsModal.classList.add('hidden');
+      renderAll();
+      showToast('已更新寶寶設定');
+    });
+
+    document.getElementById('btn-reset-data').addEventListener('click', () => {
+      state = {
+        profile: { ...DEFAULT_PROFILE },
+        checklist: DEFAULT_CHECKLIST.map(c => ({ ...c })),
+        vaccines: DEFAULT_VACCINES.map(v => ({ ...v })),
+        checkups: DEFAULT_CHECKUPS.map(c => ({ ...c }))
+      };
+      saveState();
+      settingsModal.classList.add('hidden');
+      renderAll();
+      showToast('已重置為原始紀錄');
+    });
+
+    // Tabs & Filters
+    document.querySelectorAll('[role="tab"]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-status-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        statusFilter = btn.dataset.statusFilter;
+        document.querySelectorAll('[data-status-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderTimeline();
+      });
+    });
+
+    document.querySelectorAll('[data-type-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        typeFilter = btn.dataset.typeFilter;
+        document.querySelectorAll('[data-type-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderTimeline();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTimeline();
+    });
+
+    document.getElementById('btn-toggle-filters').addEventListener('click', () => {
+      document.getElementById('filter-bar').classList.toggle('open');
+    });
+
+    // Close modal on backdrop click
+    [modal, ckModal, settingsModal].forEach(m => {
+      m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
